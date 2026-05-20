@@ -12,7 +12,7 @@
                                      role: 'tabpanel', 'aria-labelledby': 'write-message-tab', 'data-canned-controller': '' }
       - if Flipper.enabled?(:canned_responses, User.session) && canned_responses_enabled
         .d-flex.justify-content-end
-          = render CannedResponsesDropdownComponent.new(User.session.canned_responses.where(decision_type: nil).order(:title))
+          = render CannedResponsesDropdownComponent.new(bs_request.canned_responses.where(decision_type: nil).order(:title))
       ~ form.text_area(text_area_attributes[:object_name], id: "#{text_area_attributes[:id_suffix]}_body",
         rows: text_area_attributes[:rows], required: text_area_attributes[:required],
         placeholder: text_area_attributes[:placeholder], class: 'w-100 form-control message-field')
